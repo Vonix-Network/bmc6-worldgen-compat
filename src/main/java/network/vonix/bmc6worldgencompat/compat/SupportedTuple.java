@@ -42,7 +42,7 @@ public final class SupportedTuple {
         int[] numbers = new int[parts.length];
         try {
             for (int index = 0; index < parts.length; index++) {
-                if (parts[index].isEmpty()) {
+                if (parts[index].isEmpty() || !isDecimal(parts[index])) {
                     return null;
                 }
                 numbers[index] = Integer.parseInt(parts[index]);
@@ -51,6 +51,16 @@ public final class SupportedTuple {
         } catch (NumberFormatException ignored) {
             return null;
         }
+    }
+
+    private static boolean isDecimal(String value) {
+        for (int index = 0; index < value.length(); index++) {
+            char character = value.charAt(index);
+            if (character < '0' || character > '9') {
+                return false;
+            }
+        }
+        return true;
     }
 
     private SupportedTuple() {}

@@ -33,6 +33,8 @@ class BeardifierIsolationTest {
         assertTrue(SupportedTuple.isNeoForgeSupported("26.1.2.100"));
         assertFalse(SupportedTuple.isNeoForgeSupported("26.1.2.92"));
         assertFalse(SupportedTuple.isNeoForgeSupported("26.1.2.93-beta"));
+        assertFalse(SupportedTuple.isNeoForgeSupported("+26.1.2.93"));
+        assertFalse(SupportedTuple.isNeoForgeSupported("26.1.2.+93"));
         assertFalse(SupportedTuple.isNeoForgeSupported(null));
     }
 
