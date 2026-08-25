@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "[11,)"
+license = "MIT"
+displayTest = "IGNORE_ALL_VERSION"
+
+[[mods]]
+modId = "bmc6_worldgen_compat"
+version = "1.0.0"
+displayName = "BMC6 Worldgen Compat"
+authors = "Vonix.Network"
+description = '''
+Dedicated-server compatibility hook for YUNG's API 6.1.1 EnhancedBeardifierHelper.computeDensity on Minecraft 26.1.2 and NeoForge 26.1.2.93 or later versions accepted by the declared dependency range. Isolates the shared ObjectListIterator cursor used at source lines 144 and 200.
+'''
+
+[[dependencies.bmc6_worldgen_compat]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.1.2]"
+ordering = "NONE"
+side = "SERVER"
+
+[[dependencies.bmc6_worldgen_compat]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.1.2.93,)"
+ordering = "AFTER"
+side = "SERVER"
+
+[[dependencies.bmc6_worldgen_compat]]
+modId = "yungsapi"
+type = "required"
+versionRange = "[26.1.2-NeoForge-6.1.1]"
+ordering = "AFTER"
+side = "SERVER"
+
+[[mixins]]
+config = "bmc6_worldgen_compat.mixins.json"

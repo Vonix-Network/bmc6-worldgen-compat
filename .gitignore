@@ -1,0 +1,15 @@
+# Gradle and generated outputs
+.gradle/
+build/
+artifacts/
+
+# Local third-party compile/test evidence; do not redistribute
+/evidence/input-jars/
+
+# Local runtime data
+runs/
+
+# IDE/editor files
+.idea/
+*.iml
+.vscode/
